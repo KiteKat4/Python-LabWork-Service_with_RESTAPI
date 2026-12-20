@@ -1,7 +1,6 @@
 import json
 import os
 from typing import Literal
-import sys
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, StrictInt
