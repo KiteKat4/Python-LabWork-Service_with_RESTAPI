@@ -1,8 +1,10 @@
 import json
 import os
 from typing import Literal
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, StrictInt
+
 
 def loading_config():
     config_path = os.getenv("APP_CONFIG", "examples/config.json")
@@ -20,7 +22,7 @@ class BusinessError(Exception): #Наследуем Exception
 class ExpenseService:
     def __init__(self, initial_budgets):
         self.remaining = dict(initial_budgets) #{"sales": 10000}
-        self.requests = dict()
+        self.requests = {}
         self.ids = set()
 
     def create_request(self, rq_id: str, department: str, amount: int):
@@ -63,7 +65,7 @@ class ExpenseService:
         return {"id": rq_id, "status": req["status"]}
 
     def get_state(self):
-        statuses = dict()
+        statuses = {}
         for rq_id, req in self.requests.items():
             statuses[rq_id] = req["status"]
 
